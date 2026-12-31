@@ -12,5 +12,5 @@ class ScanRequest(BaseModel):
 @app.post("/scans")
 def start_scan(data: ScanRequest):
     if not is_safe(data.url):
-        raise HTTPException(400, "Ye URL allowed nahi hai")
+        raise HTTPException(400, "Cannot access the Private URL !!")
     return scan(data.url)

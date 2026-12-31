@@ -22,6 +22,10 @@ def scan(url):
         page = browser.new_page()
         page.goto(url)
 
+        title = page.title().strip()
+        results.append({"type": "title", "url": url, "status": title or "MISSING","result": "PASS" if title else "FAIL"})
+        page.screenshot(path="home.png")
+        
         for tag, attr, kind in [("a", "href", "link"), ("img", "src", "image")]:
             found = set()
             for element in page.locator(tag).all():
