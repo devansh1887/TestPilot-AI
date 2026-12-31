@@ -13,6 +13,7 @@ class Base(DeclarativeBase):
 class TestRun(Base):
     __tablename__ = "test_runs"
     id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int]
     website: Mapped[str]
     total: Mapped[int]
     passed: Mapped[int]
@@ -20,5 +21,9 @@ class TestRun(Base):
     results: Mapped[list] = mapped_column(JSON)
     created_at: Mapped[datetime] = mapped_column(default=datetime.now)
 
-
+class User(Base):
+    __tablename__ = "users"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    email: Mapped[str] = mapped_column(unique=True)
+    password_hash: Mapped[str]
 Base.metadata.create_all(engine)
